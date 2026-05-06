@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 标题栏 -->
+    <div class="titlebar">
+      <span class="title">番茄钟</span>
+      <div class="titlebar-buttons">
+        <button id="minimize-btn" class="titlebar-btn">─</button>
+        <button id="close-btn" class="titlebar-btn close">✕</button>
+      </div>
+    </div>
+
+    <!-- 模式选择 -->
+    <div class="mode-selector">
+      <button class="mode-btn active" data-mode="pomodoro">番茄钟</button>
+      <button class="mode-btn" data-mode="shortBreak">短休息</button>
+      <button class="mode-btn" data-mode="longBreak">长休息</button>
+    </div>
+
+    <!-- 计时器 -->
+    <div class="timer-container">
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <circle class="progress-ring-bg" cx="100" cy="100" r="90" />
+        <circle class="progress-ring-fg" cx="100" cy="100" r="90" />
+      </svg>
+      <div class="timer-display">
+        <span id="timer-minutes">25</span>
+        <span class="timer-separator">:</span>
+        <span id="timer-seconds">00</span>
+      </div>
+      <div class="timer-label">专注时间</div>
+    </div>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button id="start-btn" class="control-btn primary">开始</button>
+      <button id="reset-btn" class="control-btn secondary">重置</button>
+    </div>
+
+    <!-- 番茄计数 -->
+    <div class="pomodoro-count">
+      <span class="count-label">今日完成</span>
+      <div class="count-dots" id="count-dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <!-- 统计区域 -->
+    <div class="stats-section">
+      <div class="stats-header">
+        <span class="stats-title">最近7天</span>
+        <span class="stats-total" id="total-count">共 0 个番茄钟</span>
+      </div>
+      <div class="stats-chart" id="stats-chart"></div>
+    </div>
+
+    <!-- 设置 -->
+    <div class="settings">
+      <label class="setting-item">
+        <span>声音提醒</span>
+        <input type="checkbox" id="sound-toggle" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

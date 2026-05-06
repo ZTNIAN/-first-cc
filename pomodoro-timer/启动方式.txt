@@ -1,0 +1,4 @@
+  启动方式
+
+  cd D:\ZTNian\first-cc\pomodoro-timer
+  npm start
